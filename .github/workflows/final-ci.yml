@@ -43,6 +43,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Create kind cluster
         uses: helm/kind-action@v1.14.0
+        with:
+          cluster_name: kind
       - name: Build Docker image
         run: docker build -t cloud-demo:final .
       - name: Load Docker image
